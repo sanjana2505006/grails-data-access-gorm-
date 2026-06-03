@@ -1,0 +1,18 @@
+[[servicesAndControllers]]
+== Services and REST controllers
+
+REST resources are mapped under `/api`:
+
+[source,groovy]
+----
+include::{sourcedir}/grails-app/controllers/example/UrlMappings.groovy[]
+----
+
+`BookController` delegates persistence and queries to `BookService`:
+
+[source,groovy]
+----
+include::{sourcedir}/grails-app/controllers/example/BookController.groovy[]
+----
+
+JSON responses are rendered with GSON views (for example `_book.gson`).

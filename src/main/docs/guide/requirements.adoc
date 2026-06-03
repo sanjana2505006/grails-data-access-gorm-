@@ -1,0 +1,6 @@
+[[requirements]]
+== What you will need
+
+* Approximately 45 minutes
+* JDK 17 or later
+* A https://www.grails.org/[Grails] installation or the bundled Gradle wrapper in `initial/` and `complete/`
