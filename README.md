@@ -1,4 +1,4 @@
-# grails-data-access-gorm
+# grails-data-access
 
 Sample app for **Data Access with GORM in Grails 8** (Apache Grails `8.0.0-SNAPSHOT`, JDK 21).
 
@@ -15,22 +15,22 @@ The guide walks through the core GORM skills you use on every real Grails app: m
 ## Running
 
 ```bash
-git clone -b grails8 https://github.com/sanjana2505006/grails-data-access-gorm.git
-cd grails-data-access-gorm/complete
+git clone -b grails8 https://github.com/sanjana2505006/grails-data-access.git
+cd grails-data-access/complete
 ./gradlew test integrationTest
 ```
 
 To follow the guide step by step, start from `initial/`:
 
 ```bash
-cd grails-data-access-gorm/initial
+cd grails-data-access/initial
 ./gradlew test
 ```
 
 Run the finished app:
 
 ```bash
-cd grails-data-access-gorm/complete
+cd grails-data-access/complete
 ./gradlew bootRun
 ```
 

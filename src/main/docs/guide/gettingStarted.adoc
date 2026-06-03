@@ -5,8 +5,8 @@ Clone the repository and run the starting application:
 
 [source,bash]
 ----
-git clone -b grails8 https://github.com/sanjana2505006/grails-data-access-gorm.git
-cd grails-data-access-gorm/initial
+git clone https://github.com/sanjana2505006/grails-data-access.git
+cd grails-data-access/initial
 ./gradlew bootRun
 ----
 
