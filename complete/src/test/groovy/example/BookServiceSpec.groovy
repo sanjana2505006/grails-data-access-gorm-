@@ -23,7 +23,7 @@ class BookServiceSpec extends Specification implements ServiceUnitTest<BookServi
         service.listByAuthor(ada)*.title == ['A']
     }
 
-    void 'findPublishedSince uses HQL'() {
+    void 'findPublishedSince uses where query'() {
         given:
         def author = new Author(name: 'Ada').save(flush: true)
         new Book(title: 'Old', price: 9.99, author: author, publishedOn: LocalDate.of(2000, 1, 1)).save(flush: true)

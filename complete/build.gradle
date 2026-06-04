@@ -86,7 +86,6 @@ dependencies {
     implementation "org.apache.grails:grails-core"
     implementation "org.apache.grails:grails-data-hibernate5"
     implementation "org.apache.grails:grails-data-hibernate5-dbmigration"
-    implementation "org.apache.grails:grails-data-mongodb-gson-templates"
     implementation "org.apache.grails:grails-databinding"
     implementation "org.apache.grails:grails-events"
     implementation "org.apache.grails:grails-interceptors"
@@ -108,7 +107,7 @@ dependencies {
     runtimeOnly "org.postgresql:postgresql"
     testImplementation "org.apache.grails:grails-testing-support-datamapping"
     testImplementation "org.apache.grails:grails-testing-support-views-gson"
-   testImplementation "org.apache.grails:grails-testing-support-web"
+    testImplementation "org.apache.grails:grails-testing-support-web"
     testImplementation "org.mockito:mockito-core"
     testImplementation "org.spockframework:spock-core"
     testImplementation platform("org.testcontainers:testcontainers-bom:$testcontainersVersion")

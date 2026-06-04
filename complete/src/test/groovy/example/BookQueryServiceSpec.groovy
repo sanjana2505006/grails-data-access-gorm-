@@ -23,16 +23,6 @@ class BookQueryServiceSpec extends Specification implements ServiceUnitTest<Book
         books*.title == ['Emma']
     }
 
-    void "countBooksForAuthor uses HQL"() {
-        given:
-        Author author = new Author(name: 'Douglas Adams', email: 'douglas@example.com').save(flush: true, failOnError: true)
-        new Book(title: 'HHGTTG', price: 9.99, author: author).save(flush: true, failOnError: true)
-        new Book(title: 'Restaurant', price: 8.99, author: author).save(flush: true, failOnError: true)
-
-        expect:
-        service.countBooksForAuthor(author.id) == 2L
-    }
-
     void "findBooksWithMinPrice filters and sorts by price descending"() {
         given:
         Author author = new Author(name: 'A', email: 'a@example.com').save(flush: true, failOnError: true)

@@ -22,7 +22,7 @@ class BookController {
     @Transactional
     def save() {
         def book = new Book(request.JSON as Map)
-        if (book.hasErrors()) {
+        if (!book.validate()) {
             respond book.errors, status: 422
             return
         }
@@ -38,7 +38,7 @@ class BookController {
             return
         }
         book.properties = request.JSON
-        if (book.hasErrors()) {
+        if (!book.validate()) {
             respond book.errors, status: 422
             return
         }

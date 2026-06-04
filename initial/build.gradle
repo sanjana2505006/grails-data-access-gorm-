@@ -86,7 +86,6 @@ dependencies {
     implementation "org.apache.grails:grails-core"
     implementation "org.apache.grails:grails-data-hibernate5"
     implementation "org.apache.grails:grails-data-hibernate5-dbmigration"
-    implementation "org.apache.grails:grails-data-mongodb-gson-templates"
     implementation "org.apache.grails:grails-databinding"
     implementation "org.apache.grails:grails-events"
     implementation "org.apache.grails:grails-interceptors"

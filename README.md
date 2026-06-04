@@ -10,12 +10,11 @@ The guide walks through the core GORM skills you use on every real Grails app: m
 |-----------|------------|
 | `initial/` | Vanilla Grails 8 REST API starter from [start.grails.org](https://start.grails.org) (`postgres`, `testcontainers`, `spock`). Work through the guide starting here. |
 | `complete/` | The fully wired sample — `Author`, `Book`, and `Tag` domains with `belongsTo` / `hasMany` / many-to-many, `BookService` and `BookQueryService`, REST controllers, JSON views, Liquibase changelog, and Spock specs. |
-| `src/main/docs/guide/` | AsciiDoc guide source; code samples are pulled from `complete/` via `include::`. |
 
 ## Running
 
 ```bash
-git clone -b grails8 https://github.com/sanjana2505006/grails-data-access.git
+git clone -b grails8 https://github.com/grails-guides/grails-data-access.git
 cd grails-data-access/complete
 ./gradlew test integrationTest
 ```
@@ -36,10 +35,7 @@ cd grails-data-access/complete
 
 Example endpoints: `GET /api/authors`, `GET /api/books`, `GET /api/books/search?q=data`, `GET /api/books/byAuthor/1`.
 
-The integration spec (`BookDataAccessIntegrationSpec`) asserts that criteria and query logic in `BookQueryService` runs against a **real PostgreSQL database** (Testcontainers), not an in-memory mock:
-
-1. Criteria queries join across associations (`findBooksByAuthorName`).
-2. Aggregates and filters return correct rows (`countBooksForAuthor`, `findBooksWithMinPrice`).
+The integration spec (`BookDataAccessIntegrationSpec`) asserts that criteria, HQL, and `where` query logic in `BookService` and `BookQueryService` runs against a **real PostgreSQL database** (Testcontainers), not an in-memory mock.
 
 Unit specs under `src/test/groovy/` cover domain constraints, service queries, and controller behaviour with `DataTest` / `ControllerUnitTest`.
 
@@ -47,6 +43,7 @@ Unit specs under `src/test/groovy/` cover domain constraints, service queries, a
 
 - **JDK 21** (Temurin recommended; the Gradle build enforces Java 21+)
 - **Docker** running locally — required for `integrationTest` (Testcontainers PostgreSQL). Unit tests (`./gradlew test`) do not need Docker.
+- **PostgreSQL** on `localhost:5432` — required for `./gradlew bootRun` (default database `devDb` in `application.yml`)
 
 If Gradle reports *"Run this build using a Java 21 or newer JVM"*, your shell or IDE is still on an older JDK:
 
@@ -85,9 +82,7 @@ Controllers stay thin and delegate to services; JSON views under `grails-app/vie
 
 ## Guide prose
 
-Published narrative will live on [grails.apache.org/guides](https://grails.apache.org/guides/) via a PR to [apache/grails-static-website](https://github.com/apache/grails-static-website) (`guides/grails-data-access/v8/` — after this sample repo is reviewed).
-
-Draft AsciiDoc for reviewers is in `src/main/docs/guide/`.
+Published narrative lives on [grails.apache.org/guides](https://grails.apache.org/guides/) in [apache/grails-static-website](https://github.com/apache/grails-static-website) under `guides/grails-data-access/v8/`.
 
 ## CI
 

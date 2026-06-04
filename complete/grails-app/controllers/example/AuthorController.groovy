@@ -19,7 +19,7 @@ class AuthorController {
     @Transactional
     def save() {
         def author = new Author(request.JSON as Map)
-        if (author.hasErrors()) {
+        if (!author.validate()) {
             respond author.errors, status: 422
             return
         }
@@ -35,7 +35,7 @@ class AuthorController {
             return
         }
         author.properties = request.JSON
-        if (author.hasErrors()) {
+        if (!author.validate()) {
             respond author.errors, status: 422
             return
         }

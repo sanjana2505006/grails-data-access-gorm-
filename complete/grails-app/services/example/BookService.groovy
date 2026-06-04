@@ -26,9 +26,11 @@ class BookService {
         if (!term?.trim()) {
             return []
         }
-        Book.where {
-            title =~ "%${term.trim()}%"
-        }.list(sort: 'title')
+        String pattern = "%${term.trim()}%"
+        Book.createCriteria().list {
+            ilike 'title', pattern
+            order 'title'
+        } as List<Book>
     }
 
     Book saveBook(Book book) {

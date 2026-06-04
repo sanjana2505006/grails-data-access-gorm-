@@ -31,9 +31,10 @@ class BookQueryService {
         if (!authorId) {
             return 0L
         }
-        (Book.where {
-            author.id == authorId
-        }.count() as Long) ?: 0L
+        (Book.executeQuery(
+            'select count(b) from Book b where b.author.id = :authorId',
+            [authorId: authorId]
+        )[0] as Long) ?: 0L
     }
 
     /**
